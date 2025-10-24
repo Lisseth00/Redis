@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Productos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Inventario de Productos </h1>
+  </header>
+
+  <div class="container">
+    <a href="{{ url_for('producto_bp.agregar') }}" class="btn">Agregar Producto</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash">
+          {% for category, msg in messages %}
+            <li class="{{ category }}">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Acciones</th>
+      </tr>
+      {% for p in productos %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>${{ "%.2f"|format(p.precio) }}</td>
+        <td>{{ p.cantidad }}</td>
+        <td>
+          <a href="{{ url_for('producto_bp.editar', id=p.id) }}">Editar</a> |
+          <a href="{{ url_for('producto_bp.eliminar', id=p.id) }}" onclick="return confirm('¿Eliminar este producto?')"> Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
